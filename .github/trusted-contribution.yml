@@ -23,9 +23,6 @@ trustedContributors:
   - "forking-renovate[bot]"
   - "release-please[bot]"
 annotations:
-  # Trigger Cloud Build tests
-  - type: comment
-    text: "/gcbrun"
   # Trigger Kokoro E2E tests
   - type: label
     text: "kokoro:run"
