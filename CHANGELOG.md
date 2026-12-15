@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.8.7](https://github.com/GoogleCloudPlatform/cloud-sql-proxy-operator/compare/v1.8.6...v1.8.7) (2026-12-15)
+
+
+### Bug Fixes
+
+* update cloud-sql-go-connector to v1.27.3 and default proxy image to 2.28.3 ([#895](https://github.com/GoogleCloudPlatform/cloud-sql-proxy-operator/issues/895)) ([f4786ed](https://github.com/GoogleCloudPlatform/cloud-sql-proxy-operator/commit/f4786ed456d1bcbae95ec1f48fe77d3216276d26))
+* update dependencies to latest ([#862](https://github.com/GoogleCloudPlatform/cloud-sql-proxy-operator/issues/862)) ([4349716](https://github.com/GoogleCloudPlatform/cloud-sql-proxy-operator/commit/434971604b076d246b7a1cd3799d13f8b5dfe2fc))
+* update dependencies to latest ([#880](https://github.com/GoogleCloudPlatform/cloud-sql-proxy-operator/issues/880)) ([fc473a9](https://github.com/GoogleCloudPlatform/cloud-sql-proxy-operator/commit/fc473a9d0c6484fc04fcf63c11885f40aaaeae19))
+* update dependencies to latest ([#881](https://github.com/GoogleCloudPlatform/cloud-sql-proxy-operator/issues/881)) ([6040d1a](https://github.com/GoogleCloudPlatform/cloud-sql-proxy-operator/commit/6040d1ae99c6a75df4d87fef514263c2ac81341b))
+* update dependencies to latest ([#882](https://github.com/GoogleCloudPlatform/cloud-sql-proxy-operator/issues/882)) ([3f012fa](https://github.com/GoogleCloudPlatform/cloud-sql-proxy-operator/commit/3f012fa1d82eb1ce198d4e3736b429475d21f447))
+* update dependencies to latest ([#884](https://github.com/GoogleCloudPlatform/cloud-sql-proxy-operator/issues/884)) ([06ba8a1](https://github.com/GoogleCloudPlatform/cloud-sql-proxy-operator/commit/06ba8a1fc7b96d7a12b15f6c51bacc82af3dcf1f))
+* update dependencies to latest ([#885](https://github.com/GoogleCloudPlatform/cloud-sql-proxy-operator/issues/885)) ([79993f0](https://github.com/GoogleCloudPlatform/cloud-sql-proxy-operator/commit/79993f07f23bde2ddd3f57fca2e355b051c32a35))
+* update dependencies to latest ([#888](https://github.com/GoogleCloudPlatform/cloud-sql-proxy-operator/issues/888)) ([db7aef9](https://github.com/GoogleCloudPlatform/cloud-sql-proxy-operator/commit/db7aef91cf3112a3d324dfbb3d10c8d6d15ef385))
+* update dependencies to latest ([#889](https://github.com/GoogleCloudPlatform/cloud-sql-proxy-operator/issues/889)) ([2cd3cfa](https://github.com/GoogleCloudPlatform/cloud-sql-proxy-operator/commit/2cd3cfa05904f7695d14cec94f9da873e9b7e259))
+* update dependencies to latest ([#890](https://github.com/GoogleCloudPlatform/cloud-sql-proxy-operator/issues/890)) ([8a26f3e](https://github.com/GoogleCloudPlatform/cloud-sql-proxy-operator/commit/8a26f3e2773df600071a50deb13c236bd015b1e7))
+* update dependencies to latest ([#894](https://github.com/GoogleCloudPlatform/cloud-sql-proxy-operator/issues/894)) ([5d3d24a](https://github.com/GoogleCloudPlatform/cloud-sql-proxy-operator/commit/5d3d24a1d9da9748fa9053cef0d18bf7a428513c))
+
 ## [1.8.6](https://github.com/GoogleCloudPlatform/cloud-sql-proxy-operator/compare/v1.8.5...v1.8.6) (2026-12-03)
 
 
