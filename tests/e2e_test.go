@@ -24,6 +24,7 @@ import (
 	"github.com/GoogleCloudPlatform/cloud-sql-proxy-operator/internal/testhelpers"
 	"github.com/GoogleCloudPlatform/cloud-sql-proxy-operator/internal/workload"
 	corev1 "k8s.io/api/core/v1"
+	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/types"
 )
@@ -43,8 +44,17 @@ func TestMain(m *testing.M) {
 }
 
 func TestCreateAndDeleteResource(t *testing.T) {
+	skipCleanup := loadValue("SKIP_CLEANUP", "", "false") == "true"
 	ctx := testContext()
 	tcc := newPublicPostgresClient("create")
+	t.Cleanup(func() {
+		if skipCleanup {
+			return
+		}
+		if err := tcc.DeleteNamespace(ctx); err != nil && !apierrors.IsNotFound(err) {
+			t.Error(err)
+		}
+	})
 	res, err := tcc.CreateResource(ctx)
 	if err != nil {
 		t.Error(err)
@@ -381,6 +391,7 @@ func TestPublicDBConnections(t *testing.T) {
 			t.Log("Checking for ready", kind)
 			err = tp.ExpectPodReady(ctx, selector, "all")
 			if err != nil {
+				logPodDiagnostics(ctx, t, tp.Client, publicK8sClientSet, tp.Namespace, selector)
 				t.Error(err)
 			}
 
@@ -551,6 +562,7 @@ func TestPrivateDBConnections(t *testing.T) {
 	t.Log("Checking for ready", kind)
 	err = tp.ExpectPodReady(ctx, selector, "all")
 	if err != nil {
+		logPodDiagnostics(ctx, t, tp.Client, privateK8sClientSet, tp.Namespace, selector)
 		t.Error(err)
 	}
 

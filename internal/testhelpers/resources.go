@@ -82,7 +82,7 @@ func BuildSecret(secretName, user, password, dbName string) corev1.Secret {
 // the pod's `Ready` condition is `Ready` when the database can connect.
 func BuildPgPodSpec(mainPodSleep int, appLabel, secretName string) corev1.PodTemplateSpec {
 	const (
-		livenessCmd    = "psql --host=$DB_HOST --port=$DB_PORT --username=$DB_USER '--command=select 1' --echo-queries --dbname=$DB_NAME"
+		livenessCmd    = `psql --host="$DB_HOST" --port="$DB_PORT" --username="$DB_USER" '--command=select 1' --echo-queries --dbname="$DB_NAME"`
 		imageName      = "postgres"
 		passEnvVarName = "PGPASSWORD"
 	)
@@ -96,7 +96,7 @@ func BuildPgPodSpec(mainPodSleep int, appLabel, secretName string) corev1.PodTem
 // database can connect.
 func BuildPgUnixPodSpec(mainPodSleep int, appLabel, secretName string) corev1.PodTemplateSpec {
 	const (
-		livenessCmd    = "psql --host=$DB_PATH --username=$DB_USER '--command=select 1' --echo-queries --dbname=$DB_NAME"
+		livenessCmd    = `psql --host="$DB_PATH" --username="$DB_USER" '--command=select 1' --echo-queries --dbname="$DB_NAME"`
 		imageName      = "postgres"
 		passEnvVarName = "PGPASSWORD"
 	)
@@ -109,9 +109,9 @@ func BuildPgUnixPodSpec(mainPodSleep int, appLabel, secretName string) corev1.Po
 // the pod's `Ready` condition is `Ready` when the database can connect.
 func BuildMySQLPodSpec(mainPodSleep int, appLabel, secretName string) corev1.PodTemplateSpec {
 	const (
-		livenessCmd    = "mysql --host=$DB_HOST --port=$DB_PORT --user=$DB_USER --password=$DB_PASS --database=$DB_NAME '--execute=select now()' "
+		livenessCmd    = `mysql --host="$DB_HOST" --port="$DB_PORT" --user="$DB_USER" --database="$DB_NAME" '--execute=select now()'`
 		imageName      = "mysql"
-		passEnvVarName = "DB_PASS"
+		passEnvVarName = "MYSQL_PWD"
 	)
 
 	return buildConnectPodSpec(mainPodSleep, appLabel, secretName, livenessCmd, passEnvVarName, imageName)
@@ -123,22 +123,22 @@ func BuildMySQLPodSpec(mainPodSleep int, appLabel, secretName string) corev1.Pod
 // database can connect.
 func BuildMySQLUnixPodSpec(mainPodSleep int, appLabel, secretName string) corev1.PodTemplateSpec {
 	const (
-		livenessCmd    = "mysql -S $DB_PATH --user=$DB_USER --password=$DB_PASS --database=$DB_NAME '--execute=select now()' "
+		livenessCmd    = `mysql -S "$DB_PATH" --user="$DB_USER" --database="$DB_NAME" '--execute=select now()'`
 		imageName      = "mysql"
-		passEnvVarName = "DB_PASS"
+		passEnvVarName = "MYSQL_PWD"
 	)
 
 	return buildConnectPodSpec(mainPodSleep, appLabel, secretName, livenessCmd, passEnvVarName, imageName)
 }
 
-// BuildMSSQLPodSpec creates a podspec specific to MySQL databases that will connect
+// BuildMSSQLPodSpec creates a podspec specific to MSSQL databases that will connect
 // and run a trivial query. It also configures the pod's Liveness probe so that
 // the pod's `Ready` condition is `Ready` when the database can connect.
 func BuildMSSQLPodSpec(mainPodSleep int, appLabel, secretName string) corev1.PodTemplateSpec {
 	const (
-		livenessCmd    = `/opt/mssql-tools/bin/sqlcmd -S "tcp:$DB_HOST,$DB_PORT" -U $DB_USER -P $DB_PASS -Q "use $DB_NAME ; select 1 ;"`
+		livenessCmd    = `/opt/mssql-tools/bin/sqlcmd -S "tcp:$DB_HOST,$DB_PORT" -U "$DB_USER" -Q "use $DB_NAME ; select 1 ;"`
 		imageName      = "mcr.microsoft.com/mssql-tools"
-		passEnvVarName = "DB_PASS"
+		passEnvVarName = "SQLCMDPASSWORD"
 	)
 
 	return buildConnectPodSpec(mainPodSleep, appLabel, secretName, livenessCmd, passEnvVarName, imageName)
@@ -705,7 +705,8 @@ func (cc *TestCaseClient) ConfigureSelector(proxy *cloudsqlapi.AuthProxyWorkload
 // ConfigureResources Configures resource requests
 func (cc *TestCaseClient) ConfigureResources(proxy *cloudsqlapi.AuthProxyWorkload) {
 	proxy.Spec.AuthProxyContainer = &cloudsqlapi.AuthProxyContainerSpec{
-		Image: cc.ProxyImageURL,
+		Image:               cc.ProxyImageURL,
+		SQLAdminAPIEndpoint: cc.SQLAdminAPIEndpoint,
 		Resources: &corev1.ResourceRequirements{
 			Requests: map[corev1.ResourceName]resource.Quantity{
 				corev1.ResourceCPU: *resource.NewMilliQuantity(500, resource.DecimalExponent),

@@ -27,13 +27,14 @@ import (
 )
 
 type TestCaseClient struct {
-	Client           client.Client
-	Namespace        string
-	ConnectionString string
-	ProxyImageURL    string
-	DBRootUsername   string
-	DBRootPassword   string
-	DBName           string
+	Client              client.Client
+	Namespace           string
+	ConnectionString    string
+	ProxyImageURL       string
+	SQLAdminAPIEndpoint string
+	DBRootUsername      string
+	DBRootPassword      string
+	DBName              string
 }
 
 func NewNamespaceName(prefix string) string {
