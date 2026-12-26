@@ -17,6 +17,7 @@ package controller
 import (
 	"context"
 	"fmt"
+	"slices"
 	"sync"
 	"time"
 
@@ -400,6 +401,7 @@ func (r *AuthProxyWorkloadReconciler) updateWorkloadStatus(ctx context.Context, 
 		return nil, err
 	}
 
+	current := make(map[*cloudsqlapi.WorkloadStatus]bool, len(matching))
 	for _, wl := range matching {
 		// update the status condition for a workload
 		s := newStatus(wl)
@@ -411,7 +413,13 @@ func (r *AuthProxyWorkloadReconciler) updateWorkloadStatus(ctx context.Context, 
 			Message:            "No update needed for this workload",
 		})
 		resource.Status.WorkloadStatus = replaceStatus(resource.Status.WorkloadStatus, s)
+		current[s] = true
 	}
+
+	// remove the statuses of workloads that no longer match
+	resource.Status.WorkloadStatus = slices.DeleteFunc(resource.Status.WorkloadStatus, func(s *cloudsqlapi.WorkloadStatus) bool {
+		return !current[s]
+	})
 
 	return matching, nil
 }
