@@ -282,6 +282,35 @@ func TestReconcileState33(t *testing.T) {
 
 }
 
+func TestReconcilePrunesWorkloadStatus(t *testing.T) {
+	p := testhelpers.BuildAuthProxyWorkload(types.NamespacedName{
+		Namespace: "default",
+		Name:      "test",
+	}, "project:region:db")
+	addFinalizers(p)
+	addSelectorWorkload(p, "Pod", "app", "things")
+	p.Status.WorkloadStatus = []*cloudsqlapi.WorkloadStatus{
+		{Kind: "Pod", Version: "v1", Namespace: "default", Name: "deleted-pod"},
+	}
+
+	pod := &corev1.Pod{
+		ObjectMeta: metav1.ObjectMeta{
+			Name:      "live-pod",
+			Namespace: "default",
+			Labels:    map[string]string{"app": "things"},
+		},
+	}
+
+	_, _, err := runReconcileTestcase(p, []client.Object{p, pod}, true, "", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if s := p.Status.WorkloadStatus; len(s) != 1 || s[0].Name != "live-pod" {
+		t.Errorf("got %d workload statuses, want only live-pod", len(s))
+	}
+}
+
 func TestReconcileDeleteUpdatesWorkload(t *testing.T) {
 	const (
 		labelK = "app"
